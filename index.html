@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Você — Um Presente Especial</title>
+  <meta property="og:title" content="Chegou a hora." />
+  <meta property="og:description" content="Toque para desbloquear o seu presente." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070709;
+      --card: rgba(18, 18, 22, 0.84);
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text: #f5f2ea;
+      --muted: #a8a192;
+      --danger: #e57373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    .ambient {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 88%, rgba(212, 175, 55, 0.09), transparent 60%),
+        linear-gradient(180deg, #0a0a0e 0%, #050507 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.4;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 26px;
+      padding: 36px 26px 32px;
+      text-align: center;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(240, 215, 140, 0.18);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-soft);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gold-soft);
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    /* Tela 1: Desbloqueio */
+    .date-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .date-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .error-msg {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #d4af37, #b88b1e);
+      color: #0b0b0d;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--gold-soft);
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .btn-outline:active {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    /* Tela 2: Stories */
+    .story-screen {
+      padding: 0;
+    }
+
+    .story-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 460px;
+      max-height: 100%;
+      background: #09090c;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .story-bars {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .story-bar {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .story-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-soft);
+      border-radius: 99px;
+    }
+
+    .story-bar.done .story-bar-fill {
+      width: 100%;
+    }
+
+    .story-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 6s ease;
+      transform: scale(1.04);
+    }
+
+    .story-img.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .story-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.2), transparent 60%),
+        #0d0d11;
+      color: var(--gold-soft);
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      padding: 40px;
+    }
+
+    .story-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.42) 0%, transparent 28%, transparent 55%, rgba(7,7,9,0.92) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .story-caption-box {
+      position: relative;
+      z-index: 4;
+      padding: 28px 24px 36px;
+      text-align: left;
+    }
+
+    .story-step {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .story-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .story-nav-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(245, 242, 234, 0.65);
+    }
+
+    .tap-zones {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 35% 65%;
+    }
+
+    /* Tela 3: Carta */
+    .letter-card {
+      text-align: left;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 32px 24px 28px;
+    }
+
+    .letter-card::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .letter-card::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 99px;
+    }
+
+    .letter-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .letter-body {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(245, 242, 234, 0.92);
+      margin-bottom: 24px;
+    }
+
+    .letter-body p + p {
+      margin-top: 14px;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-style: italic;
+      color: var(--gold-soft);
+      margin-top: 18px;
+      font-size: 17px;
+    }
+
+    /* Tela 4: Ingresso VIP */
+    .ticket-card {
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .ticket-top {
+      padding: 28px 24px 22px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.22), transparent 55%),
+        rgba(22, 21, 26, 0.95);
+    }
+
+    .ticket-artist {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .ticket-tour {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.9;
+    }
+
+    .ticket-divider {
+      position: relative;
+      height: 1px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+      margin: 0 18px;
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--gold-dim);
+    }
+
+    .ticket-divider::before { left: -28px; }
+    .ticket-divider::after { right: -28px; }
+
+    .ticket-bottom {
+      padding: 22px 24px 26px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tk-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .tk-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .tk-full {
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <!-- TELA 1: DESBLOQUEIO -->
+  <section id="screenLock" class="screen active">
+    <main class="card">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Acesso Exclusivo</span>
+      </div>
+      <h1>Chegou a hora.</h1>
+      <p class="subtitle">
+        Para abrir o seu presente, digite a data que começou a nossa história.
+      </p>
+
+      <input
+        id="dateInput"
+        class="date-input"
+        type="text"
+        inputmode="numeric"
+        maxlength="10"
+        placeholder="DD/MM/AAAA"
+        autocomplete="off"
+      />
+      <div id="errorMsg" class="error-msg"></div>
+
+      <button id="unlockBtn" class="btn-gold">Desbloquear Presente</button>
+    </main>
+  </section>
+
+  <!-- TELA 2: SLIDESHOW STORIES -->
+  <section id="screenStories" class="screen story-screen">
+    <div class="story-shell">
+      <div class="story-bars">
+        <div class="story-bar"><div class="story-bar-fill"></div></div>
+        <div class="story-bar"><div class="story-bar-fill"></div></div>
+        <div class="story-bar"><div class="story-bar-fill"></div></div>
+      </div>
+
+      <div id="storyFallback" class="story-fallback">Carregando memória...</div>
+      <img id="storyImg" class="story-img" alt="Nossa memória" />
+      <div class="story-scrim"></div>
+
+      <div class="tap-zones">
+        <div id="tapPrev"></div>
+        <div id="tapNext"></div>
+      </div>
+
+      <div class="story-caption-box">
+        <div id="storyStep" class="story-step">Memória 01 / 03</div>
+        <div id="storyCaption" class="story-caption"></div>
+        <div class="story-nav-hint">
+          <span>Toque na esquerda para voltar</span>
+          <span id="storyNextLabel">Avançar →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 3: CARTA DE NATAL -->
+  <section id="screenLetter" class="screen">
+    <main class="card letter-card">
+      <div class="letter-head">
+        <div class="badge" style="margin-bottom: 12px;">
+          <span class="dot"></span>
+          <span>Para Vivian</span>
+        </div>
+        <h1>Feliz Natal, meu amor.</h1>
+      </div>
+
+      <div class="letter-body">
+        <p>
+          Olhar para a gente e lembrar de cada momento até aqui faz o coração bater mais forte. Obrigado por dividir os dias leves, os desafios e cada risada comigo.
+        </p>
+        <p>
+          Este fim de ano é ainda mais especial, e eu não queria deixar passar sem te entregar algo que a gente vai viver junto e guardar na memória pra sempre.
+        </p>
+        <p>
+          Prepara o coração — e a voz — porque amanhã à noite tem surpresa te esperando.
+        </p>
+        <div class="letter-sign">— Com amor, Leandro</div>
+      </div>
+
+      <button id="toTicketBtn" class="btn-gold">Abrir meu presente</button>
+    </main>
+  </section>
+
+  <!-- TELA 4: INGRESSO VIP -->
+  <section id="screenTicket" class="screen">
+    <main class="card ticket-card">
+      <div class="ticket-top">
+        <div class="badge" style="margin-bottom: 14px;">
+          <span class="dot"></span>
+          <span>Passe VIP • Confirmado</span>
+        </div>
+        <div class="ticket-artist">BK'</div>
+        <div class="ticket-tour">10 Anos de Castelos &amp; Ruínas</div>
+      </div>
+
+      <div class="ticket-divider"></div>
+
+      <div class="ticket-bottom">
+        <div class="ticket-grid">
+          <div>
+            <div class="tk-label">Data</div>
+            <div class="tk-value">19/12/2026</div>
+          </div>
+          <div>
+            <div class="tk-label">Horário</div>
+            <div class="tk-value">21:00</div>
+          </div>
+          <div class="tk-full">
+            <div class="tk-label">Local</div>
+            <div class="tk-value">Igloo Super Hall • Curitiba - PR</div>
+          </div>
+          <div>
+            <div class="tk-label">Convidada</div>
+            <div class="tk-value">Vivian</div>
+          </div>
+          <div>
+            <div class="tk-label">Acompanhante</div>
+            <div class="tk-value">Leandro</div>
+          </div>
+        </div>
+
+        <button id="addCalBtn" class="btn-gold">Adicionar na Agenda</button>
+        <a
+          class="btn-outline"
+          href="https://wa.me/?text=Eu%20abri%20o%20presente!!%20Bora%20pro%20show%20do%20BK'%20amanh%C3%A3%20%F0%9F%94%A5"
+          target="_blank"
+          rel="noopener"
+        >
+          Confirmar presença no WhatsApp
+        </a>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    // Troque as legendas abaixo se quiser personalizar cada foto
+    const slides = [
+      {
+        src: 'foto1.jpg',
+        label: 'Memória 01 / 03',
+        caption: 'Cada capítulo com você tem um brilho diferente.'
+      },
+      {
+        src: 'foto2.jpg',
+        label: 'Memória 02 / 03',
+        caption: 'Dos dias simples aos inesquecíveis, sempre nós dois.'
+      },
+      {
+        src: 'foto3.jpg',
+        label: 'Memória 03 / 03',
+        caption: 'E o melhor ainda está por vir...'
+      }
+    ];
+
+    const CORRECT_DATE = '09012025';
+    const STORY_DURATION = 5500;
+
+    const screenLock = document.getElementById('screenLock');
+    const screenStories = document.getElementById('screenStories');
+    const screenLetter = document.getElementById('screenLetter');
+    const screenTicket = document.getElementById('screenTicket');
+
+    const dateInput = document.getElementById('dateInput');
+    const errorMsg = document.getElementById('errorMsg');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    function showScreen(target) {
+      [screenLock, screenStories, screenLetter, screenTicket].forEach(s => s.classList.remove('active'));
+      target.classList.add('active');
+    }
+
+    // Máscara DD/MM/AAAA
+    dateInput.addEventListener('input', () => {
+      let v = dateInput.value.replace(/\D/g, '').slice(0, 8);
+      if (v.length > 4) v = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+      else if (v.length > 2) v = `${v.slice(0, 2)}/${v.slice(2)}`;
+      dateInput.value = v;
+      errorMsg.textContent = '';
+    });
+
+    function checkUnlock() {
+      const digits = dateInput.value.replace(/\D/g, '');
+      if (digits === CORRECT_DATE) {
+        showScreen(screenStories);
+        startStory(0);
+      } else {
+        errorMsg.textContent = 'Ops! Essa data não bateu. Tenta de novo.';
+      }
+    }
+
+    unlockBtn.addEventListener('click', checkUnlock);
+    dateInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkUnlock();
+    });
+
+    // Slideshow Stories
+    const bars = document.querySelectorAll('.story-bar');
+    const barFills = document.querySelectorAll('.story-bar-fill');
+    const storyImg = document.getElementById('storyImg');
+    const storyFallback = document.getElementById('storyFallback');
+    const storyStep = document.getElementById('storyStep');
+    const storyCaption = document.getElementById('storyCaption');
+    const storyNextLabel = document.getElementById('storyNextLabel');
+
+    let currentSlide = 0;
+    let storyTimer = null;
+
+    function startStory(index) {
+      clearTimeout(storyTimer);
+      if (index < 0) index = 0;
+      if (index >= slides.length) {
+        showScreen(screenLetter);
+        return;
+      }
+
+      currentSlide = index;
+      const slide = slides[index];
+
+      bars.forEach((b, i) => {
+        b.classList.toggle('done', i < index);
+        barFills[i].style.transition = 'none';
+        barFills[i].style.width = i < index ? '100%' : '0%';
+      });
+
+      storyStep.textContent = slide.label;
+      storyCaption.textContent = slide.caption;
+      storyNextLabel.textContent = index === slides.length - 1 ? 'Ler carta →' : 'Avançar →';
+
+      storyImg.classList.remove('visible');
+      storyFallback.textContent = slide.label;
+
+      const testImg = new Image();
+      testImg.onload = () => {
+        storyImg.src = slide.src;
+        storyImg.classList.add('visible');
+      };
+      testImg.onerror = () => {
+        storyImg.classList.remove('visible');
+      };
+      testImg.src = slide.src;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          barFills[index].style.transition = `width ${STORY_DURATION}ms linear`;
+          barFills[index].style.width = '100%';
+        });
+      });
+
+      storyTimer = setTimeout(() => startStory(index + 1), STORY_DURATION);
+    }
+
+    document.getElementById('tapPrev').addEventListener('click', () => startStory(currentSlide - 1));
+    document.getElementById('tapNext').addEventListener('click', () => startStory(currentSlide + 1));
+
+    // Carta -> Ingresso
+    document.getElementById('toTicketBtn').addEventListener('click', () => {
+      showScreen(screenTicket);
+    });
+
+    // Botão Adicionar na Agenda (.ics)
+    document.getElementById('addCalBtn').addEventListener('click', () => {
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Presente Vivian//PT-BR',
+        'BEGIN:VEVENT',
+        'DTSTART:20261220T000000Z',
+        'DTEND:20261220T030000Z',
+        "SUMMARY:Show do BK' — 10 Anos de Castelos & Ruínas",
+        'LOCATION:Igloo Super Hall, Curitiba - PR',
+        'DESCRIPTION:Presente especial de Natal para Vivian.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'show-bk-curitiba.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
