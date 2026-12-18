@@ -13,7 +13,7 @@
   <style>
     :root {
       --bg: #070709;
-      --card: rgba(18, 18, 22, 0.84);
+      --card: rgba(18, 18, 22, 0.86);
       --gold: #d4af37;
       --gold-soft: #f0d78c;
       --gold-dim: rgba(212, 175, 55, 0.28);
@@ -65,7 +65,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       opacity: 0;
       pointer-events: none;
       transform: translateY(14px);
@@ -84,7 +84,7 @@
       background: var(--card);
       border: 1px solid var(--gold-dim);
       border-radius: 26px;
-      padding: 36px 26px 32px;
+      padding: 34px 24px 30px;
       text-align: center;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -105,7 +105,7 @@
       font-size: 10px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .dot {
@@ -129,14 +129,14 @@
       letter-spacing: 0.05em;
       color: var(--gold-soft);
       line-height: 1.3;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subtitle {
       font-size: 14px;
       line-height: 1.6;
       color: var(--muted);
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     /* Tela 1: Desbloqueio */
@@ -151,7 +151,7 @@
       letter-spacing: 0.16em;
       text-align: center;
       outline: none;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -164,7 +164,7 @@
       min-height: 18px;
       font-size: 12px;
       color: var(--danger);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .btn-gold {
@@ -199,7 +199,7 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 18px;
+      padding: 12px 18px;
       margin-top: 10px;
       border-radius: 14px;
       border: 1px solid rgba(212, 175, 55, 0.42);
@@ -218,6 +218,34 @@
       background: rgba(212, 175, 55, 0.14);
     }
 
+    .hint-toggle {
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hint-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.06);
+      color: var(--gold-soft);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .hint-box.open {
+      display: block;
+    }
+
     /* Tela 2: Stories */
     .story-screen {
       padding: 0;
@@ -228,7 +256,6 @@
       width: 100%;
       height: 100%;
       max-width: 460px;
-      max-height: 100%;
       background: #09090c;
       overflow: hidden;
       display: flex;
@@ -274,6 +301,7 @@
       opacity: 0;
       transition: opacity 0.55s ease, transform 6s ease;
       transform: scale(1.04);
+      z-index: 1;
     }
 
     .story-img.visible {
@@ -296,6 +324,7 @@
       letter-spacing: 0.12em;
       text-align: center;
       padding: 40px;
+      z-index: 0;
     }
 
     .story-scrim {
@@ -350,16 +379,7 @@
       text-align: left;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 32px 24px 28px;
-    }
-
-    .letter-card::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .letter-card::-webkit-scrollbar-thumb {
-      background: rgba(212, 175, 55, 0.35);
-      border-radius: 99px;
+      padding: 30px 24px 26px;
     }
 
     .letter-head {
@@ -372,7 +392,7 @@
       font-size: 16px;
       line-height: 1.75;
       color: rgba(245, 242, 234, 0.92);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .letter-body p + p {
@@ -383,19 +403,21 @@
       text-align: right;
       font-style: italic;
       color: var(--gold-soft);
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 17px;
     }
 
-    /* Tela 4: Ingresso VIP */
+    /* Tela 4: Ingresso VIP + Contador */
     .ticket-card {
       padding: 0;
       overflow: hidden;
       text-align: left;
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .ticket-top {
-      padding: 28px 24px 22px;
+      padding: 24px 22px 18px;
       background:
         radial-gradient(circle at 80% 10%, rgba(212, 175, 55, 0.22), transparent 55%),
         rgba(22, 21, 26, 0.95);
@@ -403,20 +425,66 @@
 
     .ticket-artist {
       font-family: 'Cinzel', serif;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       color: var(--gold-soft);
       letter-spacing: 0.08em;
       line-height: 1.1;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .ticket-tour {
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text);
       opacity: 0.9;
+    }
+
+    .countdown-wrap {
+      margin-top: 16px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(7, 7, 9, 0.55);
+      text-align: center;
+    }
+
+    .cd-title {
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .cd-box {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 10px;
+      padding: 7px 2px;
+    }
+
+    .cd-num {
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+    }
+
+    .cd-lbl {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .ticket-divider {
@@ -442,14 +510,14 @@
     .ticket-divider::after { right: -28px; }
 
     .ticket-bottom {
-      padding: 22px 24px 26px;
+      padding: 20px 22px 24px;
     }
 
     .ticket-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     .tk-label {
@@ -457,11 +525,11 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .tk-value {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text);
       line-height: 1.35;
@@ -499,6 +567,11 @@
       <div id="errorMsg" class="error-msg"></div>
 
       <button id="unlockBtn" class="btn-gold">Desbloquear Presente</button>
+
+      <button id="hintToggle" class="hint-toggle" type="button">Precisa de uma dica?</button>
+      <div id="hintBox" class="hint-box">
+        Pense no dia exato em que a gente começou a namorar (no começo de 2025). Formato: <strong>DD/MM/AAAA</strong>.
+      </div>
     </main>
   </section>
 
@@ -563,12 +636,34 @@
   <section id="screenTicket" class="screen">
     <main class="card ticket-card">
       <div class="ticket-top">
-        <div class="badge" style="margin-bottom: 14px;">
+        <div class="badge" style="margin-bottom: 12px;">
           <span class="dot"></span>
           <span>Passe VIP • Confirmado</span>
         </div>
         <div class="ticket-artist">BK'</div>
         <div class="ticket-tour">10 Anos de Castelos &amp; Ruínas</div>
+
+        <div class="countdown-wrap">
+          <div id="cdTitle" class="cd-title">Contagem regressiva para o show</div>
+          <div class="cd-grid">
+            <div class="cd-box">
+              <div id="cdDays" class="cd-num">00</div>
+              <div class="cd-lbl">Dias</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdHours" class="cd-num">00</div>
+              <div class="cd-lbl">Horas</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdMins" class="cd-num">00</div>
+              <div class="cd-lbl">Min</div>
+            </div>
+            <div class="cd-box">
+              <div id="cdSecs" class="cd-num">00</div>
+              <div class="cd-lbl">Seg</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="ticket-divider"></div>
@@ -611,20 +706,20 @@
   </section>
 
   <script>
-    // Troque as legendas abaixo se quiser personalizar cada foto
+    // Tenta automaticamente foto1/foto2/foto3 em diferentes formatos e maiúsculas/minúsculas
     const slides = [
       {
-        src: 'foto1.jpg',
+        candidates: ['foto1.jpg', 'foto1.JPG', 'foto1.jpeg', 'foto1.png', 'foto 01.jpg', 'foto 01.jpeg', 'foto 01.png', 'foto01.jpg'],
         label: 'Memória 01 / 03',
         caption: 'Cada capítulo com você tem um brilho diferente.'
       },
       {
-        src: 'foto2.jpg',
+        candidates: ['foto2.jpg', 'foto2.JPG', 'foto2.jpeg', 'foto2.png', 'foto 02.jpg', 'foto 02.jpeg', 'foto 02.png', 'foto02.jpg'],
         label: 'Memória 02 / 03',
         caption: 'Dos dias simples aos inesquecíveis, sempre nós dois.'
       },
       {
-        src: 'foto3.jpg',
+        candidates: ['foto3.jpg', 'foto3.JPG', 'foto3.jpeg', 'foto3.png', 'foto 03.jpg', 'foto 03.jpeg', 'foto 03.png', 'foto03.jpg'],
         label: 'Memória 03 / 03',
         caption: 'E o melhor ainda está por vir...'
       }
@@ -632,6 +727,7 @@
 
     const CORRECT_DATE = '09012025';
     const STORY_DURATION = 5500;
+    const SHOW_TARGET = new Date('2026-12-19T21:00:00-03:00').getTime();
 
     const screenLock = document.getElementById('screenLock');
     const screenStories = document.getElementById('screenStories');
@@ -641,11 +737,18 @@
     const dateInput = document.getElementById('dateInput');
     const errorMsg = document.getElementById('errorMsg');
     const unlockBtn = document.getElementById('unlockBtn');
+    const hintToggle = document.getElementById('hintToggle');
+    const hintBox = document.getElementById('hintBox');
 
     function showScreen(target) {
       [screenLock, screenStories, screenLetter, screenTicket].forEach(s => s.classList.remove('active'));
       target.classList.add('active');
     }
+
+    // Dica
+    hintToggle.addEventListener('click', () => {
+      hintBox.classList.toggle('open');
+    });
 
     // Máscara DD/MM/AAAA
     dateInput.addEventListener('input', () => {
@@ -683,6 +786,22 @@
     let currentSlide = 0;
     let storyTimer = null;
 
+    function loadFirstValidImage(candidates, onSuccess, onFail) {
+      let i = 0;
+      function tryNext() {
+        if (i >= candidates.length) {
+          onFail();
+          return;
+        }
+        const url = candidates[i++];
+        const img = new Image();
+        img.onload = () => onSuccess(url);
+        img.onerror = tryNext;
+        img.src = url;
+      }
+      tryNext();
+    }
+
     function startStory(index) {
       clearTimeout(storyTimer);
       if (index < 0) index = 0;
@@ -707,15 +826,16 @@
       storyImg.classList.remove('visible');
       storyFallback.textContent = slide.label;
 
-      const testImg = new Image();
-      testImg.onload = () => {
-        storyImg.src = slide.src;
-        storyImg.classList.add('visible');
-      };
-      testImg.onerror = () => {
-        storyImg.classList.remove('visible');
-      };
-      testImg.src = slide.src;
+      loadFirstValidImage(
+        slide.candidates,
+        (foundUrl) => {
+          storyImg.src = foundUrl;
+          storyImg.classList.add('visible');
+        },
+        () => {
+          storyImg.classList.remove('visible');
+        }
+      );
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -733,7 +853,32 @@
     // Carta -> Ingresso
     document.getElementById('toTicketBtn').addEventListener('click', () => {
       showScreen(screenTicket);
+      updateCountdown();
     });
+
+    // Contador regressivo para o show
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function updateCountdown() {
+      const diff = SHOW_TARGET - Date.now();
+      if (diff <= 0) {
+        document.getElementById('cdTitle').textContent = 'É hoje! Bora pro show!';
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('cdDays').textContent = pad(d);
+      document.getElementById('cdHours').textContent = pad(h);
+      document.getElementById('cdMins').textContent = pad(m);
+      document.getElementById('cdSecs').textContent = pad(s);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
     // Botão Adicionar na Agenda (.ics)
     document.getElementById('addCalBtn').addEventListener('click', () => {
